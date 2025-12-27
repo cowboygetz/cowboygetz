@@ -1,0 +1,142 @@
+/* 전역 스타일 파일입니다. 웹사이트 전체에 적용되는 기본 스타일을 정의합니다. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 다크 모드를 위한 CSS 변수들을 정의합니다. */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 마크다운 콘텐츠 스타일링 */
+/* .markdown-content 클래스는 마크다운으로 작성된 글의 스타일을 정의합니다. */
+.markdown-content {
+  @apply max-w-none;
+}
+
+.markdown-content h1 {
+  @apply text-4xl font-bold mt-8 mb-4;
+}
+
+.markdown-content h2 {
+  @apply text-3xl font-bold mt-6 mb-3;
+}
+
+.markdown-content h3 {
+  @apply text-2xl font-semibold mt-4 mb-2;
+}
+
+.markdown-content p {
+  @apply mb-4 leading-7;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  @apply mb-4 ml-6;
+}
+
+.markdown-content li {
+  @apply mb-2;
+}
+
+.markdown-content code {
+  @apply bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm;
+}
+
+.markdown-content pre {
+  @apply bg-gray-100 dark:bg-gray-800 p-4 rounded-lg overflow-x-auto mb-4;
+}
+
+.markdown-content blockquote {
+  @apply border-l-4 border-gray-300 dark:border-gray-600 pl-4 italic my-4;
+}
+
+.markdown-content a {
+  @apply text-blue-600 dark:text-blue-400 hover:underline;
+}
+
+.markdown-content img {
+  @apply rounded-lg my-4;
+}
+
+/* Prism.js 코드 하이라이팅 스타일 */
+/* 코드 블록의 배경색과 텍스트 색상을 설정합니다. */
+pre[class*="language-"] {
+  @apply bg-gray-900 text-gray-100;
+}
+
+code[class*="language-"] {
+  @apply text-gray-100;
+}
+
+/* 코드 블록 내부의 키워드, 문자열 등에 색상을 적용합니다. */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  @apply text-gray-500;
+}
+
+.token.punctuation {
+  @apply text-gray-400;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  @apply text-red-400;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  @apply text-green-400;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  @apply text-yellow-400;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  @apply text-purple-400;
+}
+
+.token.function,
+.token.class-name {
+  @apply text-blue-400;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  @apply text-orange-400;
+}
+
